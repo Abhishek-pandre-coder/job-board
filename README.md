@@ -2,6 +2,14 @@
 
 Search eight fictional internships by title, company or location. Select **Save** to keep a job in your shortlist on the same page. Search filters only the available jobs. A saved job has a disabled **Saved** button until you select **Remove**.
 
+## Figma prototype
+
+The prototype explores the internship search and saved-jobs experience across several screens.
+
+[Open the interactive Figma prototype](https://www.figma.com/proto/wx7wAPQ9sCoIjSqvPfNe6Q/Job-board-%E2%80%93-Saved-internships?node-id=1-680&p=f&t=zX1r6UcAdpdKQy9X-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A610&show-proto-sidebar=1)
+
+[![Figma prototype overview](docs/images/figma-prototype-overview.webp)](https://www.figma.com/proto/wx7wAPQ9sCoIjSqvPfNe6Q/Job-board-%E2%80%93-Saved-internships?node-id=1-680&p=f&t=zX1r6UcAdpdKQy9X-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A610&show-proto-sidebar=1)
+
 ## Interface
 
 Fieldnote uses a responsive, search-first layout with a focused internship listing and a separate shortlist. The interface adapts to mobile screens, supports keyboard focus, and respects reduced-motion preferences.
