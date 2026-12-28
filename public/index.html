@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internships | Job board</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #172d2a; background: #f6f8f5 }
+    header { background: white; border-bottom: 1px solid #dce4df }
+    nav, main { max-width: 1120px; margin: auto; padding: 0 24px }
+    nav, .brand, a, button, h2, li { display: flex; align-items: center; gap: 10px }
+    nav { justify-content: space-between; height: 72px }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: -.6px }
+    a { text-decoration: none; font-weight: 600; color: #08664e; font-size: 15px }
+    svg { width: 19px; height: 19px; flex: none }
+    .brand svg { width: 34px; height: 34px }
+    h1 { font-size: clamp(32px,5vw,46px); letter-spacing: -.045em; margin: 36px 0 18px }
+    label { display: flex; align-items: center; gap: 12px; padding: 0 18px; background: white; border: 1px solid #becdc6; border-radius: 12px }
+    input { font: inherit; padding: 15px 0; width: 100%; border: none; outline: none }
+    label:focus-within, :focus-visible { outline: 3px solid #219577; outline-offset: 2px }
+    .columns { display: grid; grid-template-columns: 1.8fr 1fr; gap: 28px; margin: 30px 0 60px }
+    h2 { font-size: 20px; letter-spacing: -.4px; margin: 0 0 14px }
+    h2 span { background: #dcece4; color: #075a46; font: 600 14px/24px system-ui; padding: 0 9px; border-radius: 14px }
+    ul { padding: 0; margin: 0; display: grid; gap: 12px }
+    li, .empty { background: white; border-radius: 14px; border: 1px solid #dce4df; padding: 20px }
+    li { justify-content: space-between; flex-wrap: wrap }
+    h3 { font-size: 17px; margin: 0 0 3px }
+    p { margin: 0; font-size: 14px; color: #506460 }
+    strong { display: block; margin-top: 8px; font-size: 14px; color: #08664e }
+    button { border: 1px solid #b8d4c9; color: #075e49; background: #fff; border-radius: 9px; padding: 9px 14px; font: 600 14px system-ui; cursor: pointer; gap: 6px }
+    button:hover { background: #e9f7f0 }
+    button:disabled { background: #def2e7; border-color: transparent; cursor: default }
+    #saved li { border-left: 4px solid #168064 }
+    #saved button { padding: 6px 10px; font-size: 13px }
+    .empty { border-style: dashed; text-align: center; padding: 32px 16px }
+    .empty svg { display: block; margin: 0 auto 12px; color: #168064; width: 30px; height: 30px }
+    #error { color: #a72b20; font-weight: 600; margin-top: 12px }
+    [hidden] { display: none }
+    @media(max-width:760px) {
+      .columns { grid-template-columns: minmax(0,1fr) }
+      nav, main { padding: 0 16px }
+      nav { height: 62px }
+      li { padding: 15px }
+      h1 { margin-top: 22px }
+    }
+  </style>
+</head>
+<body>
+  <header><nav>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#08664e"/><path d="M10 8h12v17l-6-4-6 4z" fill="#ceffad"/></svg>
+      Job board
+    </div>
+    <a href="#saved-section">Saved jobs <span id="total">0</span></a>
+  </nav></header>
+  <main>
+    <h1>Find an internship</h1>
+    <label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search" type="search" aria-label="Search jobs" placeholder="Search by title, company or place">
+    </label>
+    <p id="error" role="alert"></p>
+    <div class="columns">
+      <section>
+        <h2>Available jobs <span id="count"></span></h2>
+        <ul id="jobs"></ul>
+        <p class="empty" id="no-results" hidden>No matches. Try another title or location.</p>
+      </section>
+      <section id="saved-section" tabindex="-1">
+        <h2 aria-live="polite">Saved jobs <span id="saved-count"></span></h2>
+        <ul id="saved"></ul>
+        <p class="empty" id="empty" hidden>
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>
+          Select Save on a job to keep it here.
+        </p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
