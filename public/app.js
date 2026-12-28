@@ -17,18 +17,24 @@ async function request(path, options) {
 
 function jobCard(job, inSavedList) {
   const item = document.createElement("li");
+  item.className = inSavedList ? "job-card saved-card" : "job-card";
   const details = document.createElement("div");
+  details.className = "job-details";
   const title = document.createElement("h3");
+  title.className = "job-title";
   title.textContent = job.title;
   const company = document.createElement("p");
+  company.className = "job-meta";
   company.textContent = job.company + " · " + job.location;
   const stipend = document.createElement("strong");
+  stipend.className = "job-stipend";
   stipend.textContent = "₹" + job.stipend.toLocaleString("en-IN") + " / month";
   details.append(title, company, stipend);
 
   const button = document.createElement("button");
   const alreadySaved = !inSavedList && saved.has(job.id);
   button.textContent = inSavedList ? "Remove" : alreadySaved ? "✓ Saved" : "Save";
+  button.className = inSavedList ? "save-button remove-button" : "save-button";
   button.disabled = !savedAvailable || alreadySaved || pending.has(job.id);
   button.setAttribute("aria-label", button.textContent + " " + job.title);
   button.addEventListener("click", () => changeSaved(job, inSavedList));

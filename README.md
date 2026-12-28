@@ -1,6 +1,10 @@
-# Job board
+# Fieldnote — Internship Job Board
 
-Search eight fictional internships by title, company or location. Select **Save** to keep a job in **Saved jobs** on the same page. Search filters only the available jobs. A saved job has a disabled **Saved** button until you select **Remove**.
+Search eight fictional internships by title, company or location. Select **Save** to keep a job in your shortlist on the same page. Search filters only the available jobs. A saved job has a disabled **Saved** button until you select **Remove**.
+
+## Interface
+
+Fieldnote uses a responsive, search-first layout with a focused internship listing and a separate shortlist. The interface adapts to mobile screens, supports keyboard focus, and respects reduced-motion preferences.
 
 ## Run and test
 
